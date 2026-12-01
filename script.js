@@ -1,16 +1,21 @@
-function Book(title, author, pages, read) {
+class Book {
+  constructor(title, author, pages, read) {
     this.title = title;
     this.author = author;
     this.pages = pages;
     this.read = read;
     this.id = crypto.randomUUID();
+  }
+  toggleRead() {
+    this.read = !this.read;
+  }
 }
 
 const myLibrary = [];
 
 function addBookToLibrary(title, author, pages, read) {
-    const newBook = new Book(title, author, pages, read);
-    myLibrary.push(newBook);
+  const newBook = new Book(title, author, pages, read);
+  myLibrary.push(newBook);
 }
 
 const readList = document.querySelector("#read-list");
@@ -18,38 +23,38 @@ const unreadList = document.querySelector("#unread-list");
 const bookForm = document.querySelector("#book-form");
 
 function displayBooks() {
-    readList.replaceChildren();
-    unreadList.replaceChildren();
-    myLibrary.sort((a, b) => {
+  readList.replaceChildren();
+  unreadList.replaceChildren();
+  myLibrary.sort((a, b) => {
     return a.title.localeCompare(b.title);
-    });
+  });
 
-    for (const book of myLibrary) {
-        const bookCard = document.createElement("div");
+  for (const book of myLibrary) {
+    const bookCard = document.createElement("div");
 
-        bookCard.textContent = `${book.title} - ${book.author} - ${book.pages} pages ${book.read ? "Read" : "Unread"}`;
+    bookCard.textContent = `${book.title} - ${book.author} - ${book.pages} pages ${book.read ? "Read" : "Unread"}`;
 
-        if (book.read === true) {
-            readList.appendChild(bookCard);
-        } else {
-            unreadList.appendChild(bookCard);
-        }
+    if (book.read === true) {
+      readList.appendChild(bookCard);
+    } else {
+      unreadList.appendChild(bookCard);
+    }
 
-        const removeButton = document.createElement("button");
+    const removeButton = document.createElement("button");
 
-        removeButton.textContent = "Remove";
+    removeButton.textContent = "Remove";
 
-        bookCard.appendChild(removeButton);
+    bookCard.appendChild(removeButton);
 
-        removeButton.addEventListener("click", () => {
-        const bookIndex = myLibrary.findIndex((item) => {
+    removeButton.addEventListener("click", () => {
+      const bookIndex = myLibrary.findIndex((item) => {
         return item.id === book.id;
-    });
+      });
 
-    if (bookIndex !== -1) {
+      if (bookIndex !== -1) {
         myLibrary.splice(bookIndex, 1);
         displayBooks();
-        }
+      }
     });
 
     const toggleButton = document.createElement("button");
@@ -59,33 +64,32 @@ function displayBooks() {
     bookCard.appendChild(toggleButton);
 
     toggleButton.addEventListener("click", () => {
-        book.read = !book.read;
-        displayBooks();
-        });
-
-    }
+      book.toggleRead();
+      displayBooks();
+    });
+  }
 }
 
 displayBooks();
 
 bookForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+  event.preventDefault();
 
-    const titleInput = document.querySelector("#title");
-    const title = titleInput.value;
+  const titleInput = document.querySelector("#title");
+  const title = titleInput.value;
 
-    const authorInput = document.querySelector("#author");
-    const author = authorInput.value;
+  const authorInput = document.querySelector("#author");
+  const author = authorInput.value;
 
-    const pagesInput = document.querySelector("#pages");
-    const pages = Number(pagesInput.value);
+  const pagesInput = document.querySelector("#pages");
+  const pages = Number(pagesInput.value);
 
-    const readInput = document.querySelector("#read");
-    const read = readInput.checked;
+  const readInput = document.querySelector("#read");
+  const read = readInput.checked;
 
-    addBookToLibrary(title, author, pages, read);
+  addBookToLibrary(title, author, pages, read);
 
-    displayBooks();
+  displayBooks();
 
-    bookForm.reset();
+  bookForm.reset();
 });
